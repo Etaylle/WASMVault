@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+target/
+web/src/wasm/
+crates/*/pkg/
+*.lock
+package-lock.json
+
+# Project docs / config maintained outside of prettier's scope
+CLAUDE.md
+.claude/
+.git/

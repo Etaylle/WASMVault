@@ -1,0 +1,372 @@
+/*
+ * WasmVault design tokens (Phase 17.1).
+ *
+ * Single source of truth for colour, typography, spacing, radii, shadows,
+ * motion. Every component style in `App.css` consumes these variables —
+ * never literal hex values.
+ *
+ * The palette is Okabe & Ito (2008) "Color Universal Design" — eight
+ * colour-blind-safe hues, tuned to be distinguishable under every common
+ * form of colour-vision deficiency. The figure-export tooling already
+ * renders charts in this palette; consolidating the rest of the UI onto
+ * the same palette keeps charts and chrome visually coherent.
+ *
+ * Dark mode is opt-in via the `data-theme="dark"` attribute on the root
+ * element, defaulting to `prefers-color-scheme`. `data-theme="light"`
+ * forces light mode regardless of the OS setting.
+ */
+
+:root {
+  /* ─── Okabe–Ito categorical palette ──────────────────────────────────
+     Used verbatim in charts. The semantic tokens below map UI roles
+     onto this palette. */
+  --oi-black: #000000;
+  --oi-orange: #e69f00;
+  --oi-sky-blue: #56b4e9;
+  --oi-green: #009e73;
+  --oi-yellow: #f0e442;
+  --oi-blue: #0072b2;
+  --oi-vermillion: #d55e00;
+  --oi-purple: #cc79a7;
+
+  /* ─── Semantic colours ─ light theme default ─────────────────────── */
+  --color-primary: var(--oi-blue);
+  --color-primary-strong: #005a8f;
+  --color-primary-subtle: #e6f1fa;
+  --color-primary-contrast: #ffffff;
+
+  --color-success: var(--oi-green);
+  --color-success-strong: #007a59;
+  --color-success-subtle: #e4f7f0;
+  --color-success-contrast: #ffffff;
+
+  --color-warning: var(--oi-orange);
+  --color-warning-strong: #b37f00;
+  --color-warning-subtle: #fdf1d8;
+  --color-warning-contrast: #332400;
+
+  --color-danger: var(--oi-vermillion);
+  --color-danger-strong: #a84900;
+  --color-danger-subtle: #fae2d4;
+  --color-danger-contrast: #ffffff;
+
+  --color-info: var(--oi-sky-blue);
+  --color-info-strong: #3793c7;
+  --color-info-subtle: #e4f3fc;
+  --color-info-contrast: #09283a;
+
+  --color-accent: var(--oi-purple);
+  --color-accent-strong: #a3577f;
+
+  /* ─── Neutrals ─ light theme ─────────────────────────────────────── */
+  --surface-0: #fafafa;
+  --surface-1: #ffffff;
+  --surface-2: #f4f4f6;
+  --surface-3: #ecedf0;
+  --surface-overlay: rgba(15, 23, 42, 0.55);
+
+  --border-subtle: #e5e7eb;
+  --border-default: #d0d5dd;
+  --border-strong: #9aa1ae;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-tertiary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+  --text-link: var(--oi-blue);
+  --text-link-hover: #005a8f;
+
+  /* ─── Typography ─────────────────────────────────────────────────── */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --fs-xs: 0.75rem; /* 12 px */
+  --fs-sm: 0.8125rem; /* 13 px */
+  --fs-body: 0.9375rem; /* 15 px */
+  --fs-md: 1rem; /* 16 px */
+  --fs-lg: 1.125rem; /* 18 px */
+  --fs-xl: 1.25rem; /* 20 px */
+  --fs-2xl: 1.5rem; /* 24 px */
+  --fs-3xl: 1.875rem; /* 30 px */
+
+  --lh-tight: 1.25;
+  --lh-normal: 1.5;
+  --lh-loose: 1.7;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ─── Spacing (4 px base) ───────────────────────────────────────── */
+  --space-0: 0;
+  --space-1: 0.25rem; /*  4 */
+  --space-2: 0.5rem; /*  8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.5rem; /* 24 */
+  --space-6: 2rem; /* 32 */
+  --space-7: 3rem; /* 48 */
+  --space-8: 4rem; /* 64 */
+
+  /* ─── Radii ─────────────────────────────────────────────────────── */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* ─── Elevation / shadows ──────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.18);
+  --shadow-focus: 0 0 0 3px rgba(0, 114, 178, 0.35);
+
+  /* ─── Motion ────────────────────────────────────────────────────── */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ─── Z-index scale ────────────────────────────────────────────── */
+  --z-sticky: 20;
+  --z-overlay: 100;
+  --z-modal: 110;
+  --z-toast: 200;
+
+  /* ─── Layout ────────────────────────────────────────────────────── */
+  --container-max: 1200px;
+  --min-tap-target: 44px;
+
+  color-scheme: light;
+}
+
+/* ─── Dark theme ─ applied via OS preference or explicit opt-in ─────
+   Okabe–Ito hues stay: they were designed with enough luminance spread
+   to remain legible on both light and dark surfaces. Only the neutral
+   scale flips, plus a few contrast-critical subtle-bg variants. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-primary-subtle: #0d2a40;
+    --color-primary-contrast: #0a1721;
+
+    --color-success-subtle: #0d2a22;
+    --color-success-contrast: #051a13;
+
+    --color-warning-subtle: #362700;
+    --color-warning-contrast: #ffe4a6;
+
+    --color-danger-subtle: #3a1500;
+    --color-danger-contrast: #ffe1d1;
+
+    --color-info-subtle: #0d2b40;
+    --color-info-contrast: #dff1fc;
+
+    --surface-0: #0b1120;
+    --surface-1: #111827;
+    --surface-2: #1a2232;
+    --surface-3: #232c40;
+    --surface-overlay: rgba(5, 9, 17, 0.78);
+
+    --border-subtle: #1f2937;
+    --border-default: #334155;
+    --border-strong: #52617a;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --text-muted: #64748b;
+    --text-inverse: #0f172a;
+    --text-link: #62b0e4;
+    --text-link-hover: #8fcdf4;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+    --shadow-focus: 0 0 0 3px rgba(98, 176, 228, 0.45);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --color-primary-subtle: #0d2a40;
+  --color-primary-contrast: #0a1721;
+
+  --color-success-subtle: #0d2a22;
+  --color-success-contrast: #051a13;
+
+  --color-warning-subtle: #362700;
+  --color-warning-contrast: #ffe4a6;
+
+  --color-danger-subtle: #3a1500;
+  --color-danger-contrast: #ffe1d1;
+
+  --color-info-subtle: #0d2b40;
+  --color-info-contrast: #dff1fc;
+
+  --surface-0: #0b1120;
+  --surface-1: #111827;
+  --surface-2: #1a2232;
+  --surface-3: #232c40;
+  --surface-overlay: rgba(5, 9, 17, 0.78);
+
+  --border-subtle: #1f2937;
+  --border-default: #334155;
+  --border-strong: #52617a;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #0f172a;
+  --text-link: #62b0e4;
+  --text-link-hover: #8fcdf4;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --shadow-focus: 0 0 0 3px rgba(98, 176, 228, 0.45);
+
+  color-scheme: dark;
+}
+
+/* ─── Reduced-motion override ──────────────────────────────────────
+   Users who request reduced motion get near-zero durations on
+   everything. We do not remove focus transitions — the focus ring is
+   informational, not decorative. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Base / normalise ─────────────────────────────────────────────
+   Minimal reset — enough to iron out UA differences without fighting
+   the browser. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -moz-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--text-primary);
+  background: var(--surface-0);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--duration-base) var(--easing-standard),
+    color var(--duration-base) var(--easing-standard);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-semibold);
+  margin: 0 0 var(--space-3);
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+}
+
+h2 {
+  font-size: var(--fs-xl);
+}
+
+h3 {
+  font-size: var(--fs-lg);
+}
+
+h4 {
+  font-size: var(--fs-md);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+a {
+  color: var(--text-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--text-link-hover);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: var(--space-5) 0;
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────────
+   Keyboard-only focus outline, built from the primary-colour focus
+   shadow so mouse clicks don't light up rings. Buttons/inputs
+   inherit; custom-focusable elements can opt in via the
+   `:focus-visible` selector. */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Print ───────────────────────────────────────────────────────
+   Thesis screenshots sometimes render through the print path.
+   Remove shadows/overlays, expand the container, hide interactive
+   chrome the thesis shouldn't show. */
+@media print {
+  :root {
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

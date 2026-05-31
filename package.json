@@ -1,0 +1,19 @@
+{
+  "name": "wasmvault",
+  "private": true,
+  "version": "0.0.0",
+  "description": "WebAssembly vs JavaScript benchmark and file manager (bachelor thesis, FH Campus Wien).",
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "dev": "npm -w web run dev",
+    "build": "npm run build:wasm && npm -w web run build",
+    "preview": "npm -w web run preview",
+    "test": "npm -w web run test && cargo test --workspace",
+    "lint": "npm -w web run lint && cargo clippy --workspace --all-targets -- -D warnings",
+    "fmt": "npm -w web run fmt && cargo fmt --all",
+    "fmt:check": "npm -w web run fmt:check && cargo fmt --all --check"
+  }
+}

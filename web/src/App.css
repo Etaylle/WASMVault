@@ -1,0 +1,1747 @@
+/*
+ * WasmVault component styles (Phase 17.1).
+ *
+ * Every colour / spacing / radius / shadow value is a token from
+ * `src/styles/theme.css`. Do not hard-code hex values or rem
+ * literals here — add a token to `theme.css` instead, then consume
+ * it. That is how the light/dark/print contracts are kept honest.
+ */
+
+@import './styles/theme.css';
+
+/* ══════════════════════════════════════════════════════════════════
+   SKIP LINK — screen-reader / keyboard accessibility
+   Hidden until focused, then slides in from the top left as a prominent
+   landing target so keyboard users can jump past the nav chrome.
+   ══════════════════════════════════════════════════════════════════ */
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform var(--duration-base) var(--easing-standard);
+  z-index: var(--z-toast);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--color-primary-contrast);
+  outline-offset: 2px;
+}
+
+:where(main[id='main-content']) {
+  /* Remove the visual focus indicator when programmatic focus lands
+     here — the `tabindex=-1` is purely for the skip-link target. */
+  outline: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LAYOUT — top bar, view containers
+   ══════════════════════════════════════════════════════════════════ */
+
+.file-manager-view,
+.benchmark-view {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.top-bar h1 {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+}
+
+.top-bar nav {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.top-bar nav a {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: var(--fw-medium);
+}
+
+.top-bar nav a:hover {
+  color: var(--text-link-hover);
+  background: var(--color-primary-subtle);
+}
+
+.top-bar nav a[aria-current='page'] {
+  color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BUTTONS — shared base + variants
+   Every `<button>` in the app should eventually wear a `.btn` class.
+   Bare `<button>` elements fall back to a restrained default.
+   ══════════════════════════════════════════════════════════════════ */
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2rem;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.1;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  border-color: var(--color-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-strong);
+  border-color: var(--color-primary-strong);
+}
+
+.btn--secondary {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.btn--danger {
+  background: var(--color-danger);
+  color: var(--color-danger-contrast);
+  border-color: var(--color-danger);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: var(--color-danger-strong);
+  border-color: var(--color-danger-strong);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.btn--sm {
+  min-height: 1.6rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-xs);
+}
+
+.btn--lg {
+  min-height: 2.5rem;
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-md);
+}
+
+.btn--icon {
+  min-height: var(--min-tap-target);
+  min-width: var(--min-tap-target);
+  padding: var(--space-2);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   FORM CONTROLS
+   ══════════════════════════════════════════════════════════════════ */
+
+input[type='text'],
+input[type='number'],
+input[type='search'],
+input[type='email'],
+select,
+textarea {
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  transition:
+    border-color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--color-primary);
+}
+
+fieldset {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+
+legend {
+  padding: 0 var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+  font-weight: var(--fw-medium);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ENGINE TOGGLE — radio group styled as pills
+   ══════════════════════════════════════════════════════════════════ */
+
+.engine-toggle {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-1) var(--space-3);
+  display: inline-flex;
+  gap: var(--space-3);
+  align-items: center;
+  background: var(--surface-1);
+}
+
+.engine-toggle legend {
+  padding: 0 var(--space-1);
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.engine-toggle label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.engine-toggle input:checked + span,
+.engine-toggle label:has(input:checked) {
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   UPLOAD ZONE
+   ══════════════════════════════════════════════════════════════════ */
+
+.upload-zone {
+  border: 2px dashed var(--border-strong);
+  padding: var(--space-5);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  margin-bottom: var(--space-4);
+  color: var(--text-secondary);
+  transition:
+    border-color var(--duration-base) var(--easing-standard),
+    background-color var(--duration-base) var(--easing-standard);
+}
+
+.upload-zone.dragging {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+  color: var(--text-primary);
+}
+
+.upload-zone .warning {
+  color: var(--color-warning-strong);
+}
+
+.upload-zone .error {
+  color: var(--color-danger-strong);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   FILE-MANAGER GRID + CARD
+   ══════════════════════════════════════════════════════════════════ */
+
+.sort-controls {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.file-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.file-card:hover,
+.file-card.selected {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.file-card.selected {
+  background: var(--color-primary-subtle);
+}
+
+.file-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.file-card h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.file-card button {
+  border: none;
+  background: transparent;
+  font-size: var(--fs-md);
+  cursor: pointer;
+  color: var(--text-muted);
+  line-height: 1;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+
+.file-card button:hover {
+  color: var(--color-danger);
+  background: var(--color-danger-subtle);
+}
+
+.file-card dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.file-card dt {
+  color: var(--text-muted);
+}
+
+.file-card .hash {
+  font-family: var(--font-mono);
+}
+
+.empty-state {
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  color: var(--text-tertiary);
+  background: var(--surface-1);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.empty-state__glyph {
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.empty-state__title {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-md);
+}
+
+.empty-state__description {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+
+.empty-state__action {
+  margin-top: var(--space-2);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   FILE VIEWER + CANVAS STACK
+   ══════════════════════════════════════════════════════════════════ */
+
+.file-viewer {
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-controls {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.viewer-canvases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.viewer-canvases canvas {
+  max-width: 100%;
+  height: auto;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+
+.viewer-canvases figure {
+  margin: 0;
+}
+
+.viewer-canvases figcaption {
+  color: var(--text-tertiary);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-1);
+  font-weight: var(--fw-medium);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ALERTS — warning, info, error banners
+   Shared shape, coloured by role.
+   ══════════════════════════════════════════════════════════════════ */
+
+.alert,
+.coi-warning,
+.telemetry-banner {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  border-inline-start: 4px solid var(--color-warning);
+  background: var(--color-warning-subtle);
+  color: var(--color-warning-contrast);
+}
+
+.alert--info {
+  border-inline-start-color: var(--color-info);
+  background: var(--color-info-subtle);
+  color: var(--color-info-contrast);
+}
+
+.alert--success {
+  border-inline-start-color: var(--color-success);
+  background: var(--color-success-subtle);
+  color: var(--color-success-contrast);
+}
+
+.alert--danger {
+  border-inline-start-color: var(--color-danger);
+  background: var(--color-danger-subtle);
+  color: var(--color-danger-contrast);
+}
+
+.alert strong,
+.coi-warning strong,
+.telemetry-banner strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: var(--fw-semibold);
+}
+
+.alert p,
+.coi-warning p,
+.telemetry-banner p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+
+.coi-ok {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-success-contrast, var(--text-muted));
+}
+
+.dev-build-warning {
+  margin: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border-inline-start: 4px solid var(--color-danger);
+  background: var(--color-danger-subtle);
+  color: var(--color-danger-contrast);
+  font-size: var(--fs-sm);
+}
+
+.dev-build-warning code {
+  background: rgba(0, 0, 0, 0.08);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+.coi-ok span {
+  display: inline-block;
+  margin-inline-end: var(--space-1);
+  color: var(--color-success);
+  font-weight: var(--fw-bold);
+}
+
+.campaign-progress-hint {
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.run-progress__elapsed {
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin-inline-start: var(--space-2);
+}
+
+.run-progress__cooldown {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.run-progress__hint {
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BADGES
+   ══════════════════════════════════════════════════════════════════ */
+
+.normality-badge {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  line-height: 1;
+  font-weight: var(--fw-bold);
+}
+
+.normality-badge--ok {
+  color: var(--color-success);
+}
+
+.normality-badge--borderline {
+  color: var(--color-warning);
+}
+
+.normality-badge--bad {
+  color: var(--color-danger);
+}
+
+.normality-badge--unknown {
+  color: var(--text-muted);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   TABLES — shared pattern
+   Tables: results, comparisons, memory, telemetry all share the same
+   semantic structure. A single rule tree keeps them consistent.
+   ══════════════════════════════════════════════════════════════════ */
+
+.results-table,
+.group-comparison-table,
+.memory-comparison-table {
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.group-comparison-help,
+.memory-help {
+  color: var(--text-tertiary);
+  font-size: var(--fs-sm);
+  margin: 0 0 var(--space-2);
+  line-height: var(--lh-normal);
+}
+
+.results-table table,
+.group-comparison-table table,
+.memory-comparison-table table,
+.telemetry-summary,
+.telemetry-entries {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--fs-sm);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.results-table th,
+.results-table td,
+.group-comparison-table th,
+.group-comparison-table td,
+.memory-comparison-table th,
+.memory-comparison-table td,
+.telemetry-summary th,
+.telemetry-summary td,
+.telemetry-entries th,
+.telemetry-entries td {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-2) var(--space-3);
+  text-align: right;
+}
+
+.results-table th:first-child,
+.results-table td:first-child,
+.group-comparison-table th:first-child,
+.group-comparison-table td:first-child,
+.memory-comparison-table th:first-child,
+.memory-comparison-table td:first-child,
+.telemetry-summary th:first-child,
+.telemetry-summary td:first-child,
+.telemetry-entries th:first-child,
+.telemetry-entries td:first-child {
+  text-align: left;
+}
+
+.results-table th,
+.group-comparison-table th,
+.memory-comparison-table th,
+.telemetry-summary th,
+.telemetry-entries th {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-weight: var(--fw-semibold);
+  text-transform: none;
+  letter-spacing: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.results-table tbody tr:nth-child(even),
+.group-comparison-table tbody tr:nth-child(even),
+.memory-comparison-table tbody tr:nth-child(even),
+.telemetry-summary tbody tr:nth-child(even),
+.telemetry-entries tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface-2) 40%, transparent);
+}
+
+.results-table tbody tr:hover,
+.group-comparison-table tbody tr:hover,
+.memory-comparison-table tbody tr:hover {
+  background: var(--color-primary-subtle);
+}
+
+.results-table th button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.results-table th button:hover {
+  color: var(--color-primary);
+}
+
+.results-table tbody tr.parity-invalid {
+  background: var(--color-danger-subtle);
+}
+
+.results-table tbody tr.parity-skipped {
+  color: var(--text-muted);
+}
+
+.group-row--significant {
+  background: var(--color-success-subtle) !important;
+}
+
+.group-row--insignificant {
+  background: var(--surface-1) !important;
+}
+
+.group-row--low-power {
+  outline: 1px dashed var(--color-warning);
+  outline-offset: -1px;
+}
+
+.kde-row td {
+  background: var(--surface-2);
+  padding: var(--space-2) var(--space-4);
+}
+
+.kde-plot {
+  width: 100%;
+}
+
+.replay-row-ok {
+  background: var(--color-success-subtle);
+}
+
+.replay-row-diverge {
+  background: var(--color-danger-subtle);
+}
+
+.memory-unavailable {
+  color: var(--text-tertiary);
+  background: var(--surface-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-default);
+  font-size: var(--fs-sm);
+}
+
+/* Horizontal scroll container wrapping wide tables so mobile users
+   can swipe without the whole layout blowing out. */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   MODAL — shared overlay + panel
+   Pre-Phase-17 the preflight and telemetry-consent dialogs each had
+   their own near-identical CSS. Folded into a single pair of
+   classes; the legacy class names are aliased so existing TSX keeps
+   working.
+   ══════════════════════════════════════════════════════════════════ */
+
+.modal-overlay,
+.preflight-overlay,
+.telemetry-consent-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--surface-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: var(--space-4);
+  animation: modal-fade-in var(--duration-base) var(--easing-standard);
+}
+
+.modal-panel,
+.preflight-panel,
+.telemetry-consent-panel {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  width: min(640px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-subtle);
+}
+
+.modal-panel h2,
+.preflight-panel h2,
+.telemetry-consent-panel h2,
+.preflight-panel h3:first-child,
+.telemetry-consent-panel h3:first-child {
+  margin-top: 0;
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-3);
+  inset-inline-end: var(--space-3);
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: var(--fs-lg);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+  background: var(--surface-2);
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.preflight-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+}
+
+.preflight-items li {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-2) 0;
+}
+
+.preflight-items strong {
+  margin-left: var(--space-1);
+}
+
+.preflight-note {
+  color: var(--text-tertiary);
+  font-size: var(--fs-sm);
+}
+
+.preflight-detail {
+  margin: var(--space-1) 0 0 var(--space-5);
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+}
+
+.preflight-actions,
+.telemetry-consent-actions,
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.telemetry-consent-panel h3 {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-1);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   CHARTS — title / caption pattern, tooltip theme
+   Used by CategoryBarChart, CategoryMemoryBarChart, ScalingLineChart,
+   KdePlot. The surrounding <figure className="chart-figure"> gives
+   each chart a semantic container; the <figcaption> carries the
+   title + explanatory caption so screen readers hear them before the
+   SVG.
+   ══════════════════════════════════════════════════════════════════ */
+
+.chart-figure {
+  margin: 0 0 var(--space-5);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-header {
+  margin-bottom: var(--space-2);
+}
+
+.chart-header h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-md);
+}
+
+.chart-caption {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+  line-height: var(--lh-normal);
+  max-width: 78ch;
+}
+
+/* Recharts SVG text picks up the parent colour; axis/legend/tooltip
+   now theme themselves automatically in dark mode. */
+.chart-figure .recharts-cartesian-axis-tick-value,
+.chart-figure .recharts-label,
+.chart-figure .recharts-legend-item-text,
+.kde-plot .recharts-cartesian-axis-tick-value,
+.kde-plot .recharts-label,
+.kde-plot .recharts-legend-item-text {
+  fill: var(--text-secondary);
+}
+
+.chart-figure .recharts-cartesian-grid line,
+.kde-plot .recharts-cartesian-grid line {
+  stroke: var(--border-subtle);
+}
+
+.chart-figure .recharts-cartesian-axis-line,
+.kde-plot .recharts-cartesian-axis-line {
+  stroke: var(--border-default);
+}
+
+/* Tooltip. Recharts renders its own container; we skin it via the
+   wrapperClassName that each chart passes to <Tooltip>. */
+.recharts-tooltip-wrapper.chart-tooltip .recharts-default-tooltip {
+  background: var(--surface-1) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: var(--radius-md) !important;
+  padding: var(--space-2) var(--space-3) !important;
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+  font-size: var(--fs-xs);
+}
+
+.recharts-tooltip-wrapper.chart-tooltip .recharts-tooltip-label {
+  color: var(--text-primary) !important;
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-1);
+}
+
+.recharts-tooltip-wrapper.chart-tooltip .recharts-tooltip-item {
+  color: var(--text-secondary) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   FIGURE EXPORT TOOLBAR
+   ══════════════════════════════════════════════════════════════════ */
+
+.figure-export {
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+.figure-export__toolbar {
+  display: flex;
+  gap: var(--space-1);
+  justify-content: flex-end;
+  margin-bottom: var(--space-1);
+}
+
+.figure-export__toolbar button {
+  font-size: var(--fs-xs);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-default);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.figure-export__toolbar button:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BENCHMARK TABS
+   ══════════════════════════════════════════════════════════════════ */
+
+.benchmark-tabs {
+  display: flex;
+  gap: var(--space-2);
+  border-bottom: 2px solid var(--border-subtle);
+  margin: 0 0 var(--space-4);
+}
+
+.benchmark-tabs button {
+  background: none;
+  border: none;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-body);
+  cursor: pointer;
+  color: var(--text-tertiary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-weight: var(--fw-medium);
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+
+.benchmark-tabs button:hover {
+  color: var(--text-primary);
+}
+
+.benchmark-tab--active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   TELEMETRY
+   ══════════════════════════════════════════════════════════════════ */
+
+.telemetry-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.telemetry-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.telemetry-revoke {
+  font-size: var(--fs-xs);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-danger-subtle);
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: var(--fw-medium);
+}
+
+.telemetry-revoke:hover {
+  background: var(--color-danger);
+  color: var(--color-danger-contrast);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   PANELS — shared card look for every benchmark / telemetry section
+   Targets the existing class names (each section already has its
+   own modifier class) so no TSX edits are needed.
+   ══════════════════════════════════════════════════════════════════ */
+
+.matrix-config,
+.campaign-panel,
+.export-panel,
+.run-progress,
+.run-history,
+.telemetry-panel {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.matrix-config h2,
+.campaign-panel h2,
+.export-panel h2,
+.run-progress h2,
+.telemetry-panel h2 {
+  margin-top: 0;
+}
+
+.export-panel h3,
+.run-history h3 {
+  margin-top: 0;
+  font-size: var(--fs-lg);
+}
+
+/* Export-panel button cluster. Wraps below container max-width. */
+.export-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Matrix-config preset/fieldset spacing. */
+.preset-select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.preset-description {
+  color: var(--text-tertiary);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-3);
+}
+
+.config-summary {
+  margin: var(--space-3) 0;
+  color: var(--text-secondary);
+}
+
+.config-summary .hint {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* Matrix fieldsets: flatten into horizontal checkbox rows. */
+.matrix-config fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.matrix-config fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+/* Campaign form layout */
+.campaign-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.campaign-form label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.campaign-form input[type='text'] {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.campaign-form fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.campaign-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.campaign-list li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.campaign-list li:last-child {
+  border-bottom: 0;
+}
+
+.campaign-resume,
+.campaign-progress {
+  background: var(--color-info-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.campaign-resume ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.campaign-resume li {
+  padding: var(--space-2) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* Run-progress: progress bar styling */
+.run-progress progress {
+  width: 100%;
+  height: 0.75rem;
+  margin: var(--space-2) 0;
+  accent-color: var(--color-primary);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.run-progress progress::-webkit-progress-bar {
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+}
+
+.run-progress progress::-webkit-progress-value {
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+  transition: width var(--duration-base) var(--easing-standard);
+}
+
+.run-progress progress::-moz-progress-bar {
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+}
+
+.current-config {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+/* Run-history list */
+.run-history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.run-history li {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.run-history li:last-child {
+  border-bottom: 0;
+}
+
+.run-history li.active .run-history__entry {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.run-history__entry {
+  flex: 1 1 auto;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  line-height: var(--lh-normal);
+  white-space: normal;
+  height: auto;
+  min-height: 0;
+}
+
+.run-history__entry time {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+.run-history__entry small {
+  color: var(--text-tertiary);
+}
+
+.replay-link {
+  align-self: center;
+  font-size: var(--fs-xs);
+  color: var(--color-primary);
+  text-decoration: none;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: all var(--duration-fast) var(--easing-standard);
+}
+
+.replay-link:hover {
+  background: var(--color-primary-subtle);
+  border-color: var(--color-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   APP BOOTSTRAP — storage-init loading / error screen
+   ══════════════════════════════════════════════════════════════════ */
+
+.app-bootstrap {
+  max-width: 560px;
+  margin: var(--space-8) auto;
+  padding: var(--space-5);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   REPLAY VIEW
+   ══════════════════════════════════════════════════════════════════ */
+
+.replay-view {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+
+.replay-summary,
+.replay-verdict {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.replay-summary h2,
+.replay-verdict h3 {
+  margin-top: 0;
+}
+
+.replay-summary dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-4);
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.replay-summary dt {
+  color: var(--text-tertiary);
+  font-weight: var(--fw-medium);
+}
+
+.replay-summary dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.replay-table {
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--fs-sm);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.replay-table caption {
+  caption-side: top;
+  padding: var(--space-2) var(--space-3);
+  font-weight: var(--fw-semibold);
+  text-align: left;
+  color: var(--text-secondary);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.replay-table th,
+.replay-table td {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-2) var(--space-3);
+  text-align: right;
+}
+
+.replay-table th:first-child,
+.replay-table td:first-child {
+  text-align: left;
+}
+
+.replay-table th {
+  background: var(--surface-2);
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+}
+
+.state-loading {
+  color: var(--text-tertiary);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BENCHMARK LAYOUT — main + sidebar
+   ══════════════════════════════════════════════════════════════════ */
+
+.benchmark-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+
+.benchmark-sidebar {
+  position: sticky;
+  top: var(--space-4);
+}
+
+.benchmark-main {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .benchmark-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .benchmark-sidebar {
+    position: static;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   KEYBOARD HELP + ROUTE HINTS (Phase 17.7)
+   ══════════════════════════════════════════════════════════════════ */
+
+.keyboard-help-trigger {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  color: var(--text-tertiary);
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.keyboard-help-trigger:hover {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.keyboard-help-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-3) 0;
+  font-size: var(--fs-sm);
+}
+
+.keyboard-help-table th,
+.keyboard-help-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.keyboard-help-table th {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-weight: var(--fw-semibold);
+}
+
+.keyboard-help-table kbd {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--border-default);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+.keyboard-help-footnote {
+  color: var(--text-tertiary);
+  font-size: var(--fs-sm);
+  margin-top: var(--space-3);
+}
+
+.route-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.route-hint__body {
+  flex: 1 1 auto;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+
+.route-hint .btn {
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.route-hint kbd {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   THEME TOGGLE
+   ══════════════════════════════════════════════════════════════════ */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+
+.theme-toggle button {
+  background: transparent;
+  border: 0;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.theme-toggle button:hover {
+  color: var(--text-primary);
+}
+
+.theme-toggle button[aria-pressed='true'] {
+  background: var(--surface-1);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   RESPONSIVE — breakpoints at 768 / 1024 / 1440
+   17.3 tuning. Mobile-first: the default rules above assume desktop
+   width. These queries progressively tighten / stack for narrower
+   viewports. The `.table-scroll` containers already let wide tables
+   scroll horizontally on any size; the remaining work is layout
+   reflow + touch-target tuning.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Tablet — 1024 px and below.
+   The benchmark-layout already stacks at 1024; reinforce it here
+   with the file-manager grid. */
+@media (max-width: 1024px) {
+  .viewer-canvases {
+    grid-template-columns: 1fr;
+  }
+
+  .file-manager-view,
+  .benchmark-view,
+  .replay-view {
+    padding: var(--space-4);
+  }
+}
+
+/* Mobile — 768 px and below.
+   Stack the top-bar vertically, tighten spacing, drop the nav-link
+   sticky top offset, and make the export-button cluster full-width. */
+@media (max-width: 768px) {
+  .file-manager-view,
+  .benchmark-view,
+  .replay-view {
+    padding: var(--space-3);
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding-bottom: var(--space-3);
+  }
+
+  .top-bar h1 {
+    font-size: var(--fs-lg);
+  }
+
+  .top-bar nav {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .top-bar nav a,
+  .benchmark-tabs button {
+    min-height: var(--min-tap-target);
+    padding-inline: var(--space-3);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .export-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .export-buttons .btn {
+    width: 100%;
+  }
+
+  .matrix-config,
+  .campaign-panel,
+  .export-panel,
+  .run-progress,
+  .run-history,
+  .telemetry-panel,
+  .replay-summary,
+  .replay-verdict {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+  }
+
+  .file-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-controls,
+  .sort-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .modal-panel {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  /* Tighten tables for small screens — font drops a notch so more
+     cells fit per scroll position. */
+  .results-table table,
+  .group-comparison-table table,
+  .memory-comparison-table table,
+  .telemetry-summary,
+  .telemetry-entries,
+  .replay-table {
+    font-size: var(--fs-xs);
+  }
+
+  .benchmark-tabs {
+    flex-wrap: wrap;
+  }
+}
+
+/* Touch devices — bump every `.btn` to the minimum tap target.
+   Desktop keeps the denser `.btn` heights defined earlier. */
+@media (pointer: coarse) {
+  .btn {
+    min-height: var(--min-tap-target);
+  }
+
+  .btn--sm {
+    min-height: 2.2rem;
+  }
+}
+
+/* Extra-wide — 1440 px and above.
+   Let the container breathe more and the sidebar widen. */
+@media (min-width: 1440px) {
+  .file-manager-view,
+  .benchmark-view,
+  .replay-view {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .benchmark-layout {
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: var(--space-6);
+  }
+}
